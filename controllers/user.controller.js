@@ -1,8 +1,5 @@
 const User = require('../models/user.model');
 
-/**
- * Отримати профіль поточного користувача
- */
 exports.getProfile = async (req, res) => {
     try {
         const user = await User.findById(req.user.id).select('-passwordHash');
@@ -14,9 +11,6 @@ exports.getProfile = async (req, res) => {
     }
 };
 
-/**
- * Оновити свій профіль
- */
 exports.updateProfile = async (req, res) => {
     try {
         const updates = req.body;
@@ -31,9 +25,6 @@ exports.updateProfile = async (req, res) => {
     }
 };
 
-/**
- * Отримати всіх користувачів (тільки менеджер)
- */
 exports.getAllUsers = async (req, res) => {
     try {
         const users = await User.find().select('-passwordHash');
@@ -43,9 +34,6 @@ exports.getAllUsers = async (req, res) => {
     }
 };
 
-/**
- * Отримати користувача за ID (тільки менеджер)
- */
 exports.getUserById = async (req, res) => {
     try {
         const user = await User.findById(req.params.id).select('-passwordHash');
